@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Patacón Burger · Pide a domicilio</title>
+<meta name="claude:search" content="Menú digital de ejemplo para un restaurante de comida rápida con hamburguesas y patacones. El cliente elige platos, arma su carrito y envía el pedido por WhatsApp. Colores amarillo plátano y verde, pensado para el celular. Similar a un menú QR o una app de delivery sencilla.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFFBEF;--surface:#fff;--text:#2A2118;--muted:#6B5E4E;--accent:#1F4D3A;--on-accent:#FFF8DF;--line:#EADFC6;--hero:#F2C230;--on-hero:#1F4D3A;--price:#C93A24;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14201B;--surface:#1D2E27;--text:#F6EFD8;--muted:#B9B29B;--accent:#F2C230;--on-accent:#1F2A1B;--line:#2E443B;--hero:#1F4D3A;--on-hero:#FFF8DF;--price:#FF8F78;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14201B;--surface:#1D2E27;--text:#F6EFD8;--muted:#B9B29B;--accent:#F2C230;--on-accent:#1F2A1B;--line:#2E443B;--hero:#1F4D3A;--on-hero:#FFF8DF;--price:#FF8F78;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Nunito',system-ui,sans-serif;font-size:16px;line-height:1.5;padding-bottom:84px}
+.hero{background:var(--hero);color:var(--on-hero);padding:28px 20px 30px}
+.hero small{display:block;font-weight:800;font-size:15px;margin-bottom:10px}
+.hero h1{font-family:'Bowlby One',Impact,sans-serif;font-weight:400;font-size:clamp(30px,9vw,46px);line-height:1.05;margin:0 0 12px;max-width:14ch}
+.hero p{margin:0;max-width:34ch;font-weight:600}
+main{max-width:640px;margin:0 auto;padding:0 16px}
+h2{font-family:'Bowlby One',Impact,sans-serif;font-weight:400;font-size:22px;margin:30px 0 4px}
+.note{color:var(--muted);font-size:14px;margin:0 0 6px}
+.item{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line)}
+.item h3{margin:0;font-size:17px;font-weight:800}
+.item p{margin:2px 0 4px;color:var(--muted);font-size:14px;max-width:34ch}
+.price{color:var(--price);font-weight:800}
+.qty{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.qty button{width:38px;height:38px;border-radius:50%;border:2px solid var(--accent);background:transparent;color:var(--accent);font:800 20px/1 'Nunito',sans-serif;cursor:pointer}
+.qty button.add{background:var(--accent);color:var(--on-accent)}
+.qty span{min-width:20px;text-align:center;font-weight:800}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--price);outline-offset:2px}
+#pedido{margin-top:34px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+#pedido h2{margin-top:0}
+.line{display:flex;justify-content:space-between;gap:10px;padding:6px 0}
+.total{border-top:2px solid var(--text);margin-top:8px;padding-top:10px;font-weight:800;font-size:18px}
+label{display:block;font-weight:800;font-size:14px;margin:14px 0 4px}
+input,textarea{width:100%;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px}
+.loc{margin-top:8px;border:2px solid var(--accent);border-radius:10px;background:transparent;color:var(--accent);font:800 15px 'Nunito',sans-serif;padding:10px 14px;cursor:pointer}
+.send{width:100%;margin-top:18px;border:0;border-radius:12px;background:var(--accent);color:var(--on-accent);font:800 17px 'Nunito',sans-serif;padding:15px;cursor:pointer}
+.send[disabled]{opacity:.45;cursor:not-allowed}
+.msg{color:var(--muted);font-size:14px;margin:10px 0 0}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--accent);color:var(--on-accent);padding:12px 18px calc(12px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:800}
+.bar button{border:0;border-radius:10px;background:var(--hero);color:var(--on-hero);font:800 15px 'Nunito',sans-serif;padding:10px 16px;cursor:pointer}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--hero);z-index:10}
+</style>
+</head>
+<body>
+<header class="hero">
+  <small>Patacón Burger · Pedidos a domicilio</small>
+  <h1>Hamburguesas y patacones a tu puerta</h1>
+  <p>Elige lo que quieres, arma tu pedido y envíalo por WhatsApp.</p>
+</header>
+<main>
+  <p class="note">Menú y precios de ejemplo en dólares. Se cambian fácil por los del restaurante.</p>
+  <div id="menu"></div>
+  <section id="pedido" aria-live="polite">
+    <h2>Tu pedido</h2>
+    <div id="lista"><p class="msg">Aún no has agregado nada.</p></div>
+    <label for="nombre">Tu nombre</label>
+    <input id="nombre" autocomplete="name">
+    <label for="dir">Dirección de entrega</label>
+    <textarea id="dir" rows="2" autocomplete="street-address" placeholder="Calle, edificio o casa, punto de referencia"></textarea>
+    <button type="button" class="loc" id="ubic">📍 Usar mi ubicación actual</button>
+    <p class="msg" id="ubmsg"></p>
+    <button class="send" id="enviar" disabled>Enviar pedido por WhatsApp</button>
+    <p class="msg" id="aviso">Agrega al menos un plato y escribe tu nombre y dirección. Después de enviar, en el chat de WhatsApp puedes tocar el clip y elegir Ubicación para compartir tu punto exacto.</p>
+  </section>
+</main>
+<div class="bar"><span id="resumen">0 platos · $0.00</span><button id="ver">Ver pedido</button></div>
+<script>
+var WHATSAPP = "584126641240"; // Número de WhatsApp del restaurante, con código de país y sin signos
+var MENU = [
+ {cat:"Hamburguesas", items:[
+  {id:"h1",n:"Clásica",d:"Carne, queso amarillo, lechuga y tomate.",p:4.5},
+  {id:"h2",n:"Doble carne",d:"Dos carnes, doble queso y salsa de la casa.",p:6.5},
+  {id:"h3",n:"Con tocineta",d:"Carne, tocineta crujiente y queso.",p:5.5},
+  {id:"h4",n:"Pollo crujiente",d:"Pollo apanado, lechuga y mayonesa.",p:5}]},
+ {cat:"Patacones", items:[
+  {id:"p1",n:"Patacón de pollo",d:"Plátano verde frito con pollo mechado, queso y salsas.",p:5},
+  {id:"p2",n:"Patacón de carne mechada",d:"Carne mechada, queso rallado y salsa rosada.",p:5.5},
+  {id:"p3",n:"Patacón mixto",d:"Pollo y carne mechada con todas las salsas.",p:6.5}]},
+ {cat:"Para acompañar", items:[
+  {id:"x1",n:"Papas fritas",d:"Porción grande con salsa.",p:2},
+  {id:"x2",n:"Refresco",d:"Botella personal.",p:1.5},
+  {id:"x3",n:"Jugo natural",d:"Pregunta por el sabor del día.",p:2}]}
+];
+var cart = {}, byId = {}, coords = null;
+function money(n){return "$" + n.toFixed(2);}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+var html = "";
+MENU.forEach(function(g){
+  html += "<h2>" + g.cat + "</h2>";
+  g.items.forEach(function(it){
+    byId[it.id] = it;
+    html += '<div class="item"><div><h3>' + esc(it.n) + '</h3><p>' + esc(it.d) + '</p><span class="price">' + money(it.p) + '</span></div>' +
+      '<div class="qty" data-id="' + it.id + '"><button data-a="-" aria-label="Quitar ' + esc(it.n) + '" hidden>−</button><span hidden>0</span><button class="add" data-a="+" aria-label="Agregar ' + esc(it.n) + '">+</button></div></div>';
+  });
+});
+document.getElementById("menu").innerHTML = html;
+document.getElementById("menu").addEventListener("click", function(e){
+  var b = e.target.closest("button"); if(!b) return;
+  var id = b.parentNode.getAttribute("data-id");
+  cart[id] = Math.max(0, (cart[id]||0) + (b.getAttribute("data-a")==="+" ? 1 : -1));
+  if(!cart[id]) delete cart[id];
+  render();
+});
+function render(){
+  var count = 0, total = 0, rows = "";
+  Object.keys(cart).forEach(function(id){
+    var it = byId[id], q = cart[id]; count += q; total += q*it.p;
+    rows += '<div class="line"><span>' + q + " × " + esc(it.n) + "</span><span>" + money(q*it.p) + "</span></div>";
+  });
+  document.querySelectorAll(".qty").forEach(function(box){
+    var q = cart[box.getAttribute("data-id")] || 0, btns = box.querySelectorAll("button"), sp = box.querySelector("span");
+    btns[0].hidden = sp.hidden = !q; sp.textContent = q;
+  });
+  document.getElementById("lista").innerHTML = count ? rows + '<div class="line total"><span>Total</span><span>' + money(total) + "</span></div>" : '<p class="msg">Aún no has agregado nada.</p>';
+  document.getElementById("resumen").textContent = count + (count===1 ? " plato" : " platos") + " · " + money(total);
+  check();
+}
+function check(){
+  var ok = Object.keys(cart).length && document.getElementById("nombre").value.trim() && (document.getElementById("dir").value.trim() || coords);
+  document.getElementById("enviar").disabled = !ok;
+}
+["nombre","dir"].forEach(function(id){document.getElementById(id).addEventListener("input", check);});
+document.getElementById("ver").addEventListener("click", function(){
+  document.getElementById("pedido").scrollIntoView({behavior:"smooth"});
+});
+document.getElementById("enviar").addEventListener("click", function(){
+  var total = 0, lines = [];
+  Object.keys(cart).forEach(function(id){var it = byId[id]; total += cart[id]*it.p; lines.push("• " + cart[id] + " x " + it.n + " (" + money(cart[id]*it.p) + ")");});
+  var text = "Hola, quiero hacer un pedido:\n" + lines.join("\n") + "\nTotal: " + money(total) +
+    "\nNombre: " + document.getElementById("nombre").value.trim() + "\nDirección: " + (document.getElementById("dir").value.trim() || "(ver ubicación)") + (coords ? "\nUbicación: https://www.google.com/maps?q=" + coords : "");
+  window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(text), "_blank");
+});
+document.getElementById("ubic").addEventListener("click", function(){
+  var m = document.getElementById("ubmsg");
+  if(!navigator.geolocation){m.textContent = "Tu navegador no permite obtener la ubicación. Escribe tu dirección."; return;}
+  m.textContent = "Buscando tu ubicación…";
+  navigator.geolocation.getCurrentPosition(function(pos){
+    coords = pos.coords.latitude.toFixed(6) + "," + pos.coords.longitude.toFixed(6);
+    m.textContent = "Ubicación guardada. Puedes añadir referencias en la dirección.";
+    check();
+  }, function(){m.textContent = "No se pudo obtener la ubicación aquí. Escribe tu dirección y, después de enviar el pedido, compártela desde WhatsApp.";});
+});
+render();
+</script>
+</body>
+</html>
